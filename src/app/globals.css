@@ -1,26 +1,129 @@
-@import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
+body{
   font-family: Arial, Helvetica, sans-serif;
+  background-color: #f4f6f8;
+  margin: 0;
+}
+
+/* contenedor de juegos */
+.games-container{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px,1fr));
+  gap: 25px;
+  padding: 40px;
+}
+
+/* carta */
+.game-card{
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease;
+}
+
+.game-card:hover{
+  transform: translateY(-5px);
+}
+
+.game-card img{
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.game-info{
+  padding: 15px;
+}
+
+.game-info h2{
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.game-info p{
+  color: #666;
+  margin-bottom: 12px;
+}
+
+.game-info button{
+  background: #0070f3;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.game-info button:hover{
+  background: #0059c1;
+}
+
+/* CONTENEDOR DETALLE */
+
+.game-detail-container{
+  max-width: 900px;
+  margin: 40px auto;
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.game-title{
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.game-detail-image{
+  width: 100%;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.game-description{
+  line-height: 1.6;
+  margin-bottom: 20px;
+  color: #444;
+}
+
+.game-info-detail{
+  margin-bottom: 25px;
+}
+
+.game-info-detail p{
+  margin: 5px 0;
+}
+
+.detail-buttons{
+  display: flex;
+  gap: 15px;
+}
+
+/* BOTON JUGAR */
+
+.play-button{
+  background: #28a745;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.play-button:hover{
+  background: #218838;
+}
+
+/* BOTON VOLVER */
+
+.back-button{
+  background: #0070f3;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.back-button:hover{
+  background: #0059c1;
 }
